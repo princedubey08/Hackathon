@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Restaurant Virtual Queue</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <div class="logo-title">
+          <div class="logo-circle">SR</div>
+          <div>
+            <h1>Smart Restaurant Virtual Queue</h1>
+            <p>Join the queue, relax, and we&apos;ll notify you when it&apos;s your turn.</p>
+          </div>
+        </div>
+        <div class="header-actions"></div>
+      </header>
+
+      <main class="layout">
+        <!-- Customer Section -->
+        <section class="card customer-card">
+          <h2>Customer Check‑In</h2>
+          <p class="subtitle">
+            Enter your details to join the waiting list. We&apos;ll show your position and estimated wait time.
+          </p>
+
+          <form id="joinForm" class="form-grid" autocomplete="off">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder="e.g. Alex"
+              />
+            </div>
+            <div class="form-field">
+              <label for="size">Group Size</label>
+              <input
+                type="number"
+                id="size"
+                name="size"
+                required
+                min="1"
+                max="12"
+                placeholder="e.g. 4"
+              />
+            </div>
+            <button type="submit" class="btn primary full-width">
+              Join Queue
+            </button>
+          </form>
+
+          <div id="customerStatus" class="customer-status hidden">
+            <h3>Your Queue Status</h3>
+            <p><span class="label">Position:</span> <span id="yourPosition">–</span></p>
+            <p><span class="label">Estimated wait:</span> <span id="yourWait">–</span></p>
+            <p class="status-note" id="statusNote"></p>
+          </div>
+        </section>
+
+        <!-- Staff Section -->
+        <section class="card staff-card">
+          <div class="staff-header">
+            <div>
+              <h2>Staff Dashboard</h2>
+              <p class="subtitle">Manage the queue in real time.</p>
+            </div>
+            <div class="staff-actions">
+              <button id="seatNextBtn" class="btn success">
+                Seat Next Customer
+              </button>
+              <button id="clearQueueBtn" class="btn danger ghost">
+                Clear All
+              </button>
+            </div>
+          </div>
+
+          <div class="queue-summary">
+            <div class="summary-item">
+              <span class="summary-label">Waiting customers</span>
+              <span id="waitingCount" class="summary-value">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Next to be seated</span>
+              <span id="nextCustomer" class="summary-value">–</span>
+            </div>
+          </div>
+
+          <div class="queue-list-wrapper">
+            <h3>Current Queue</h3>
+            <ul id="queueList" class="queue-list empty">
+              <li class="empty-message">No customers in queue yet.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="card analytics-card">
+          <h2>Analytics</h2>
+          <p class="subtitle">Live metrics based on this browser session.</p>
+          <div class="analytics-grid">
+            <div class="metric">
+              <span class="metric-label">Total customers served</span>
+              <span id="totalServed" class="metric-value">0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Peak queue length</span>
+              <span id="peakQueue" class="metric-value">0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Average wait time</span>
+              <span id="avgWait" class="metric-value">0 min</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Average group size</span>
+              <span id="avgGroup" class="metric-value">0</span>
+            </div>
+          </div>
+          <p class="tiny-note">
+            * Average wait time is based on the assumption of 10 minutes per table and actual time spent in queue.
+          </p>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Smart Restaurant Virtual Queue &copy; <span id="year"></span></span>
+        <span class="footer-note">Data is stored only in this browser (no backend).</span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
+
